@@ -2,8 +2,7 @@ import boto3
 
 from nure.event import Event
 
-sdb = boto3.client("sdb")
-
+sdb = boto3.client("sdb", region_name="eu-west-1")
 
 def delete_schedule(schedule_id: str) -> None:
     sdb.delete_domain(DomainName=schedule_id)
